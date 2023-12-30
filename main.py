@@ -3,6 +3,11 @@ from video_ids_search import youtube_search
 from dotenv import load_dotenv
 import json
 import os
+
+import helpers.date_helper
+import helpers.file_helper
+import helpers.string_helper
+import helpers.validation_helper
 load_dotenv()
 def main():
     # Replace with your API key
@@ -10,9 +15,9 @@ def main():
     api_key = os.environ.get('GOOGLE_YOUTUBE_API_KEY')   
     print(f'test apikey {api_key}')
     # Search keyword and max results
-    keywords = ['vara network', 'crypto']
+    keywords = ['runpod', 'ai']
     search_query = ' '.join(keywords)
-    max_results = 10
+    max_results = 100
     transcript_texts = []
     youtube_videos_meta = youtube_search(api_key, search_query, max_results)
     for item in youtube_videos_meta.get('items', []):
